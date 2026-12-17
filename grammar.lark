@@ -1,6 +1,7 @@
 start       : item+
 ?item       : function
             | global_var
+            | block
 global_var  : var_decl
 var_decl    : type declarator (_COMMA declarator)* _SEMI
 declarator  : IDENTIFIER [_ASSIGN expression]
@@ -81,24 +82,24 @@ type        : _KW_VOID      -> t_void
 args        : expression (_COMMA expression)*
 
 //Parole chiavi
-_KW_IF      : "if"
-_KW_ELSE    : "else"
-_KW_WHILE   : "while"
-_KW_DO      : "do"
-_KW_FOR     : "for"
-_KW_RETURN  : "return"
-_KW_BREAK   : "break"
-_KW_CONTINUE: "continue"
-_KW_READ    : "read"
-_KW_WRITE   : "write"
-_KW_VOID    : "void"
-_KW_CHAR    : "char"
-_KW_STRING  : "string"
-_KW_SHORT   : "short"
-_KW_INT     : "int"
-_KW_LONG    : "long"
-_KW_FLOAT   : "float"
-_KW_DOUBLE  : "double"
+_KW_IF      : "si"
+_KW_ELSE    : "sinno"
+_KW_WHILE   : "mentr"
+_KW_DO      : "fa"
+_KW_FOR     : "pe"
+_KW_RETURN  : "arritirt"
+_KW_BREAK   : "scassa"
+_KW_CONTINUE: "annanze"
+_KW_READ    : "fammsent"
+_KW_WRITE   : "fammscriv"
+_KW_VOID    : "nient"
+_KW_CHAR    : "car"
+_KW_STRING  : "parola"
+_KW_SHORT   : "piccirillo"
+_KW_INT     : "nummero"
+_KW_LONG    : "luongo"
+_KW_FLOAT   : "virgola"
+_KW_DOUBLE  : "doie"
 
 //Letterali e identificatori
 FLOAT_LIT   : /[0-9]+\.[0-9]+([eE][+-]?[0-9]+)?/
@@ -122,14 +123,9 @@ _LPAREN     : "("
 _RPAREN     : ")"
 _LBRACE     : "{"
 _RBRACE     : "}"
-//_LBRACK     : "["
-//_RBRACK     : "]"
 _COMMA      : ","
-//_COLON      : ":"
 _SEMI       : ";"
-//_DOT        : "."
 
-//ANY_CHAR.0 : /[\s\S]/
 
 %ignore /\s+/ //ignora spazi bianchi
 %ignore /\/\/[^\n]*/ //ignora commenti inline 

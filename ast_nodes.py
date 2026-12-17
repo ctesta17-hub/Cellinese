@@ -74,11 +74,12 @@ class Binary(Expr):
 class Cast(Expr):
     target: Type
     operand: Expr
+    implicit: bool = False
 
 
 @dataclass
 class Assign(Expr):
-    target: Expr        # deve essere una Var: lo verifica l'analisi semantica
+    target: Expr        #deve essere una Var: lo verifica l'analisi semantica
     value: Expr
 
 
