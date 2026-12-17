@@ -1,7 +1,6 @@
 start       : item+
 ?item       : function
             | global_var
-            | block
 global_var  : var_decl
 var_decl    : type declarator (_COMMA declarator)* _SEMI
 declarator  : IDENTIFIER [_ASSIGN expression]

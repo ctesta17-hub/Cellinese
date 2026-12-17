@@ -83,8 +83,8 @@ class CodeGen:
         if self.b.block.is_terminated: return
         if isinstance(s, VarDecl):
             ptr = self.b.alloca(TY[s.type])
-            self.scopes[-1][s.name] = ptr
             if s.init: self.b.store(self.expr(s.init), ptr)
+            self.scopes[-1][s.name] = ptr
         elif isinstance(s, ExprStmt): self.expr(s.expr)
         elif isinstance(s, Block):
             self.scopes.append({})
