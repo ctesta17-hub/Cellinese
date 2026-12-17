@@ -74,9 +74,9 @@ A minimal end-to-end compiler for a C-like imperative programming language with 
    cd <repo-name>
 2.  Create and activate virtual environment
    python -m venv .venv
-  # On Windows (PowerShell):
+  ### On Windows (PowerShell):
   .venv\Scripts\Activate.ps1
-  # On Linux/macOS:
+  ### On Linux/macOS:
   source .venv/bin/activate
 3.  Install the dependencies
   pip install lark llvmlite
