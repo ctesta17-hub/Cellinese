@@ -6,10 +6,10 @@ A minimal end-to-end compiler for a C-like imperative programming language with 
 
 ## Key Features
 
-* **Syntax & Parsing:** LALR grammar defined with `lark`.
-* **Semantic Analysis:** Nested scope management, symbol table, type checking, explicit conversions, and automatic insertion of implicit casts into the AST.
-* **LLVM Backend:** Minimal LLVM IR code generation (supports global/local variables, recursive functions, control flow, loops, short-circuiting for `&&`/`||`, and I/O).
-* **JIT Execution:** On-the-fly native compilation and execution in memory via `llvmlite.binding` and `ctypes`.
+- **Syntax & Parsing:** LALR grammar defined with `lark`.
+- **Semantic Analysis:** Nested scope management, symbol table, type checking, explicit conversions, and automatic insertion of implicit casts into the AST.
+- **LLVM Backend:** Minimal LLVM IR code generation (supports global/local variables, recursive functions, control flow, loops, short-circuiting for `&&`/`||`, and I/O).
+- **JIT Execution:** On-the-fly native compilation and execution in memory via `llvmlite.binding` and `ctypes`.
 
 ---
 
@@ -49,22 +49,22 @@ A minimal end-to-end compiler for a C-like imperative programming language with 
 
 ## Project Structure
 
-* `grammar.lark` — Language grammar definition.
-* `ast_nodes.py` — Python `dataclass` definitions representing the AST nodes.
-* `ast_builder.py` — `lark` parser and `Transformer` to build the AST.
-* `semantic.py` — Semantic analyzer (scopes, types, implicit `Cast` node insertion).
-* `codegen.py` — LLVM IR code generator (`llvmlite.ir`).
-* `jit.py` — MCJIT runner to compile and execute the generated IR.
-* `main.py` — Command-line entry point.
+- `grammar.lark` — Language grammar definition.
+- `ast_nodes.py` — Python `dataclass` definitions representing the AST nodes.
+- `ast_builder.py` — `lark` parser and `Transformer` to build the AST.
+- `semantic.py` — Semantic analyzer (scopes, types, implicit `Cast` node insertion).
+- `codegen.py` — LLVM IR code generator (`llvmlite.ir`).
+- `jit.py` — MCJIT runner to compile and execute the generated IR.
+- `main.py` — Command-line entry point.
 
 ---
 
 ## Requirements & Installation
 
 ### Dependencies
-* **Python 3.9+**
-* `lark`
-* `llvmlite`
+- **Python 3.9+**
+- `lark`
+- `llvmlite`
 
 ### Setup
 
@@ -72,13 +72,27 @@ A minimal end-to-end compiler for a C-like imperative programming language with 
    ```bash
    git clone [https://github.com/](https://github.com/)<your-username>/<repo-name>.git
    cd <repo-name>
-2.  Create and activate virtual environment
+   ```
+
+2. Create and activate the virtual environment:
+   ```bash
    python -m venv .venv
-  ### On Windows (PowerShell):
-  .venv\Scripts\Activate.ps1
-  ### On Linux/macOS:
-  source .venv/bin/activate
-3.  Install the dependencies
-  pip install lark llvmlite
-4.  Run the compiler JIT
-  python main.py <example_file.txt>
+   ```
+   - **On Windows (PowerShell):**
+     ```powershell
+     .venv\Scripts\Activate.ps1
+     ```
+   - **On Linux/macOS:**
+     ```bash
+     source .venv/bin/activate
+     ```
+
+3. Install the dependencies:
+   ```bash
+   pip install lark llvmlite
+   ```
+
+4. Run the compiler (JIT):
+   ```bash
+   python main.py <example_file.txt>
+   ```
